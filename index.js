@@ -37,16 +37,19 @@ class Pizza {
     }
 
     generateTicket() {
-        let ticket = `${this.name.padEnd(22)} ${this.basePrice.toFixed(2)}€\n`;
-        this.extras.forEach(extra => {
-            ticket += `+ ${extra.name.padEnd(19)} ${extra.price.toFixed(2)}€\n`;
-        });
-        ticket += "_____________________________\n";
-        ticket += `TOTAL${" ".repeat(18)}${this.getTotal().toFixed(2)}€`;
-        return ticket;
-    }
-}
+        const baseLine = `${this.name.padEnd(22)} ${this.basePrice.toFixed(2)}€\n`;
 
+        let extrasText = "";
+        this.extras.forEach(extra => {
+            extrasText += `+ ${extra.name.padEnd(19)} ${extra.price.toFixed(2)}€\n`;
+        });
+
+        const separator = "_____________________________\n";
+        const totalLine = `TOTAL${" ".repeat(18)}${this.getTotal().toFixed(2)}€`;
+
+        return baseLine + extrasText + separator + totalLine;
+    }
+} 
 const p = new Pizza("Prosciutto e Funghi");
 p.addExtra(new Extra("Extra Queso", EXTRAS.BASIC));
 p.addExtra(new Extra("Extra Anchoas", EXTRAS.PREMIUM));
